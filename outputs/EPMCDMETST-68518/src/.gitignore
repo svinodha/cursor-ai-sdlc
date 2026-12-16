@@ -1,0 +1,8 @@
+node_modules/
+dist/
+server/dist/
+client/dist/
+server/data/store.json
+server/data/*.tmp
+*.tmp
+.DS_Store
