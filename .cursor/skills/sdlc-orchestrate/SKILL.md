@@ -19,6 +19,11 @@ Use for the parent orchestrator agent only.
 6. **Clarifying questions gate (especially after `requirement-analysis`):** if the stage raised clarifying questions, present them clearly to the user and **stop to wait for answers**. Once answered, save answers to `outputs/<JIRA-KEY>/clarifications.md` and re-run the stage sub-agent to update its artifact before asking for approval.
 7. **Stage approval gate (mandatory after every stage):** do **not** spawn the next stage automatically. Present the artifact path and brief summary, and ask the user to **approve** (proceed to next stage), **revise** (provide feedback to re-run the current stage), or **stop**. Only mark the stage approved and advance after explicit user approval (unless the user explicitly requested unattended/auto-approve mode).
 
+## Branch per Jira run
+
+- Run start: create or switch to `feature/<JIRA-KEY>-<slug>` from `main`. Do not start if unrelated uncommitted changes exist.
+- PR stage is draft-only; do not push or open the PR.
+
 ## Resume
 
 - Skip stages listed as already completed.

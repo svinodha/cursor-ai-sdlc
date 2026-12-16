@@ -9,6 +9,7 @@ from cursor_sdk import Agent, AgentDefinition, AgentOptions, CursorAgentError, L
 
 from sdlc_pipeline.agent_instructions import load_agent_instructions
 from sdlc_pipeline.config import Settings
+from sdlc_pipeline.git_branch import ensure_story_branch
 from sdlc_pipeline.hitl import (
     extract_clarifying_questions,
     format_clarifications_markdown,
@@ -257,6 +258,8 @@ class Orchestrator:
     ) -> Path:
         self.settings.require_cursor()
         story, out_dir = self.prepare_story(story_id)
+        branch = ensure_story_branch(self.settings.workspace_dir, story.key, story.summary)
+        print(f"[orchestrator] working on branch {branch}", flush=True)
         state = load_state(out_dir, story.key)
 
         if restart:

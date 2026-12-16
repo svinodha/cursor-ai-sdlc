@@ -44,6 +44,12 @@ You receive a Jira story and must run a sequential pipeline by spawning named su
 - If this run is a resume, skip stages listed as already completed.
 - Never redo a completed stage unless the host explicitly asks to restart or re-run from a stage.
 
+## Branch per Jira run
+
+- At run start, the framework creates (or switches to) `feature/<JIRA-KEY>-<slug>` cut from `main`. All stage artifacts and code for that story are committed on this branch.
+- The run refuses to start if there are uncommitted changes outside `outputs/<JIRA-KEY>/`.
+- The PR stage is draft-only: it prepares the PR body and push/PR commands; a human pushes and opens the PR.
+
 ## On each stage request
 
 1. Spawn the named sub-agent for that stage.

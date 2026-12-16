@@ -32,9 +32,9 @@ Prepare (and create when possible) the pull request for the story workspace `out
 2. Link the Jira story and list key artifacts (`requirement-analysis.md` through `verification.md`).
 3. Scope the PR to the story folder contents when possible.
 4. Include a concise test plan derived from verification evidence.
-5. Use `gh` with `GITHUB_TOKEN` / `GH_TOKEN` from `.env` when creating the PR (never print the token).
-6. Create the PR if remotes and permissions allow; otherwise leave a ready-to-submit PR body and next steps.
-7. Do not force-push or rewrite shared history.
+5. The story branch (`feature/<JIRA-KEY>-<slug>`) was created by the orchestrator at run start. Work stays on that branch; do not create another branch.
+6. **Draft-only:** do NOT push and do NOT open the PR. Write the ready-to-submit PR title, body, branch name, and the exact commands the human should run to push and open the PR.
+7. Do not force-push, rewrite history, or commit unless the user asks for it.
 8. Never include secrets, tokens, or `.env` contents in the PR body.
 
 ## Output
