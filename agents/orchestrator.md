@@ -47,6 +47,8 @@ You receive a Jira story and must run a sequential pipeline by spawning named su
 ## On each stage request
 
 1. Spawn the named sub-agent for that stage.
-2. Point it at the Jira story snapshot and prior stage outputs.
+2. Point it at the Jira story snapshot, `clarifications.md` (if present), and prior stage outputs.
 3. Require the stage Markdown deliverable path from the run context.
 4. After the sub-agent finishes, confirm the file exists and briefly summarize it.
+5. **Clarifying questions gate:** if the stage (especially `requirement-analysis`) lists clarifying questions, present them to the user and pause for answers. Save answers to `outputs/<JIRA-KEY>/clarifications.md` and have the stage sub-agent update its artifact with the confirmed answers before moving on.
+6. **Approval gate:** after every stage, pause and ask the user to **approve**, **revise** (with feedback), or **stop**. Never advance to the next stage until the current stage result is explicitly approved (unless `--auto-approve` / unattended mode was explicitly requested).
