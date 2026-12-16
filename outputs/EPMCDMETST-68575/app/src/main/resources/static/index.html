@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Approval Portal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-title">Leave Approval Portal</span>
+                <span class="brand-subtitle">Manager Dashboard &amp; Employee History</span>
+            </div>
+            <nav class="nav-tabs" aria-label="Primary views">
+                <button id="tab-manager" class="tab-btn active" type="button" aria-selected="true">
+                    Manager Dashboard
+                </button>
+                <button id="tab-history" class="tab-btn" type="button" aria-selected="false">
+                    My Leave History
+                </button>
+            </nav>
+            <div class="user-switcher">
+                <label for="user-select">Acting as:</label>
+                <select id="user-select" aria-label="Select active user"></select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="status-banner" class="banner banner-success hidden" role="status" aria-live="polite">
+            <span id="status-banner-text"></span>
+            <button id="status-banner-close" class="banner-close" type="button" aria-label="Dismiss notification">&times;</button>
+        </div>
+
+        <div id="error-banner" class="banner banner-error hidden" role="alert">
+            <span id="error-banner-text"></span>
+            <button id="error-banner-close" class="banner-close" type="button" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <section id="view-manager" class="view-section" aria-labelledby="manager-heading">
+            <div class="section-header">
+                <div>
+                    <h1 id="manager-heading">Pending Leave Requests</h1>
+                    <p id="manager-subtitle" class="section-subtitle"></p>
+                </div>
+                <button id="refresh-pending-btn" class="btn btn-secondary" type="button">Refresh</button>
+            </div>
+
+            <div id="manager-empty-state" class="empty-state hidden"></div>
+
+            <div id="pending-table-wrapper" class="table-wrapper hidden">
+                <table class="data-table" aria-label="Pending leave requests">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Employee</th>
+                            <th scope="col">Leave Type</th>
+                            <th scope="col">Dates</th>
+                            <th scope="col">Duration</th>
+                            <th scope="col">Current Balance</th>
+                            <th scope="col">Submitted At</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="view-history" class="view-section hidden" aria-labelledby="history-heading">
+            <div class="section-header">
+                <div>
+                    <h1 id="history-heading">My Leave History</h1>
+                    <p id="history-subtitle" class="section-subtitle"></p>
+                </div>
+                <button id="refresh-history-btn" class="btn btn-secondary" type="button">Refresh</button>
+            </div>
+
+            <div class="balances-section">
+                <h2>Current Leave Balances</h2>
+                <div id="balances-grid" class="balances-grid"></div>
+            </div>
+
+            <div id="history-empty-state" class="empty-state hidden"></div>
+
+            <div id="history-table-wrapper" class="table-wrapper hidden">
+                <table class="data-table" aria-label="Employee leave history">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Leave Type</th>
+                            <th scope="col">Dates</th>
+                            <th scope="col">Duration</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Manager Comment</th>
+                            <th scope="col">Approved By</th>
+                            <th scope="col">Approved At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="approve-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Approve Leave Request</h2>
+                <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-summary" class="modal-summary"></div>
+                <div id="modal-error" class="banner banner-error hidden" role="alert"></div>
+                <div class="form-group">
+                    <label for="comment-input">Optional Manager Comment (plain text, max 500 characters)</label>
+                    <textarea id="comment-input" rows="4" maxlength="500" placeholder="Add an optional note for the employee..."></textarea>
+                    <div class="char-counter">
+                        <span id="comment-count">0</span> / 500
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+                <button id="modal-confirm-btn" class="btn btn-primary" type="button">Confirm Approval</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="/js/app.js" defer></script>
+</body>
+</html>
