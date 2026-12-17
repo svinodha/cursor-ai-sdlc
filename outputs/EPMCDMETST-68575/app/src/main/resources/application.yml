@@ -1,0 +1,30 @@
+app:
+  db:
+    path: ./data/leave-approval-db
+
+spring:
+  application:
+    name: leave-approval-app
+  datasource:
+    url: jdbc:h2:file:${app.db.path};MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;LOCK_TIMEOUT=5000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+logging:
+  level:
+    com.epam.leaveapproval: INFO
